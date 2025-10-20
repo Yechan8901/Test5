@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>랜덤 공부 명언 뽑기</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(120deg, #a8edea, #fed6e3);
+      font-family: 'Noto Sans KR', sans-serif;
+      overflow: hidden;
+    }.container {
+  text-align: center;
+}
+
+h1 {
+  font-size: 3rem;
+  color: #333;
+  margin-bottom: 40px;
+}
+
+button {
+  background-color: #4e8cff;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #376fcc;
+}
+
+.quote-section {
+  display: none;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  gap: 40px;
+  padding: 20px;
+}
+
+.quote-text {
+  font-size: 1.8rem;
+  color: #222;
+  max-width: 50%;
+}
+
+.quote-img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.retry {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-size: 0.9rem;
+  color: #555;
+  cursor: pointer;
+}
+
+.retry:hover {
+  text-decoration: underline;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container" id="start-screen">
+    <h1>랜덤 공부 명언 뽑기</h1>
+    <button onclick="startQuotes()">시작하기</button>
+  </div>  <div class="quote-section" id="quote-screen">
+    <div class="quote-text" id="quote-text"></div>
+    <img id="quote-img" class="quote-img" src="" alt="명언 관련 이미지">
+  </div>  <div class="retry" id="retry-btn" onclick="retryQuotes()" style="display:none;">다시하기</div>  <script>
+    const quotes = [
+      { text: '공부는 재능이 아니라 꾸준함이다.', img: 'https://source.unsplash.com/300x300/?study,focus' },
+      { text: '오늘의 노력은 내일의 자신감을 만든다.', img: 'https://source.unsplash.com/300x300/?book,coffee' },
+      { text: '천천히 가도 포기하지 않으면 된다.', img: 'https://source.unsplash.com/300x300/?library,learning' },
+      { text: '노력은 배신하지 않는다.', img: 'https://source.unsplash.com/300x300/?motivation,success' },
+      { text: '남들과 비교하지 말고 어제의 나와 비교하라.', img: 'https://source.unsplash.com/300x300/?growth,study' },
+      { text: '실패는 성공으로 가는 과정이다.', img: 'https://source.unsplash.com/300x300/?mountain,goal' },
+      { text: '공부는 자신과의 싸움이다.', img: 'https://source.unsplash.com/300x300/?desk,notebook' },
+      { text: '할 수 있다고 믿는 순간 절반은 이룬 것이다.', img: 'https://source.unsplash.com/300x300/?motivation,determination' },
+      { text: '포기하지 않는 한 실패는 없다.', img: 'https://source.unsplash.com/300x300/?sunrise,inspiration' },
+      { text: '한 걸음 한 걸음이 큰 변화를 만든다.', img: 'https://source.unsplash.com/300x300/?path,steps' },
+      { text: '공부는 자신에게 주는 최고의 투자다.', img: 'https://source.unsplash.com/300x300/?investment,knowledge' },
+      { text: '꾸준함이 재능을 이긴다.', img: 'https://source.unsplash.com/300x300/?discipline,books' },
+      { text: '노력하지 않는 자는 꿈을 말할 자격이 없다.', img: 'https://source.unsplash.com/300x300/?dream,motivation' },
+      { text: '오늘 공부하지 않으면 내일은 후회할 것이다.', img: 'https://source.unsplash.com/300x300/?clock,time' },
+      { text: '성공은 준비된 자에게 온다.', img: 'https://source.unsplash.com/300x300/?success,goal' },
+      { text: '지금의 고통은 미래의 행복을 위한 투자다.', img: 'https://source.unsplash.com/300x300/?hardwork,future' },
+      { text: '작은 성취가 큰 변화를 만든다.', img: 'https://source.unsplash.com/300x300/?achievement,study' },
+      { text: '공부는 선택이 아니라 습관이다.', img: 'https://source.unsplash.com/300x300/?habit,learning' },
+      { text: '어려움은 나를 단단하게 만든다.', img: 'https://source.unsplash.com/300x300/?challenge,strong' },
+      { text: '성공은 하루아침에 오지 않는다.', img: 'https://source.unsplash.com/300x300/?stairs,success' }
+      // 총 50개로 늘릴 수 있음
+    ];
+
+    function startQuotes() {
+      document.getElementById('start-screen').style.display = 'none';
+      const quoteScreen = document.getElementById('quote-screen');
+      const retryBtn = document.getElementById('retry-btn');
+      quoteScreen.style.display = 'flex';
+      retryBtn.style.display = 'block';
+
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      const { text, img } = quotes[randomIndex];
+      document.getElementById('quote-text').innerText = text;
+      document.getElementById('quote-img').src = img;
+    }
+
+    function retryQuotes() {
+      document.getElementById('start-screen').style.display = 'flex';
+      document.getElementById('quote-screen').style.display = 'none';
+      document.getElementById('retry-btn').style.display = 'none';
+    }
+  </script></body>
+</html>
